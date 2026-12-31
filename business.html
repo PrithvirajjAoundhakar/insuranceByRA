@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godown and shop insurance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Hanken+Grotesk:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="business-page">
+<header class="short business-hero">
+  <div class="business-intro">
+    <p class="kick">For your livelihood</p>
+    <h1>Godown &amp; <em>shop.</em></h1>
+    <p>Protect the place and the goods your business depends on.</p>
+    <a class="btn" href="#cover">Explore cover</a>
+  </div>
+  <figure class="business-hero-photo">
+    <img src="godown-exterior.jpg" alt="Blue warehouse building exterior" fetchpriority="high">
+    <figcaption>Godowns and commercial premises</figcaption>
+  </figure>
+</header>
+<main>
+<section id="cover">
+  <h2>What to <em>consider</em></h2>
+  <div class="grid business-cards">
+    <article class="business-card">
+      <figure><img src="warehouse-stock.jpg" alt="Shelves of packaged goods in a warehouse" loading="lazy"></figure>
+      <div><h3>Fire and allied risks</h3><p>For the building and stored stock, subject to policy terms.</p></div>
+    </article>
+    <article class="business-card">
+      <figure><img src="shop-stock.jpg" alt="Stock arranged on shelves in a small shop" loading="lazy"></figure>
+      <div><h3>Theft</h3><p>Usually a separate cover, so ask for it.</p></div>
+    </article>
+    <article class="business-card">
+      <figure><img src="shop-interior.jpg" alt="Retail shop interior with stocked aisles" loading="lazy"></figure>
+      <div><h3>Shopkeeper</h3><p>A package where you choose the sections you need.</p></div>
+    </article>
+  </div>
+</section>
+<section><h2>Have a <em>question?</em></h2>
+  <a class="btn line" data-call href="contact.html">Call me</a>
+</section>
+</main>
+<script src="site.js"></script>
+<script>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cards = document.querySelectorAll('.business-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.08});
+  cards.forEach((card, index) => {
+    card.style.setProperty('--delay', (index * 110) + 'ms');
+    card.classList.add('reveal');
+    observer.observe(card);
+  });
+}
+</script>
+</body>
+</html>

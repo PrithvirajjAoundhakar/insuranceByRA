@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About your advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Hanken+Grotesk:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="short"><p class="kick">About</p>
+    <h1>Meet <em data-d="name"></em></h1><p>Agency licence no. [AGN1011196], From Nipani,Karnataka-591237 ,<br>Insurance advice from a person you can reach.</p>
+</header>
+<main><section><img class="photo" src="photo.jpg" alt="Photo of the insurance advisor">
+    <h2><span data-d="years"></span> years of <em>experience (2016-present)</em></h2>
+    <p>Helping families and businesses choose cover, renew on time and make claims.</p>
+</section><section><h2>Have a <em>question?</em>
+</h2>
+<a class="btn line" data-call href="contact.html">Call me</a>
+</section><script>function drop(i)
+{
+    const s=i.closest("section");
+i.remove();
+if(!s.querySelector("img"))s.remove()}</script><section>
+    <h2>Photo <em>gallery</em></h2><div class="grid">
+        <img class="photo" src="C:\Users\PrithviRaj\Downloads\wallapaper-20261007T074136Z-1-001\wallapaper\8652634" alt="Gallery photo 1" onerror="drop(this)">
+        <img class="photo" src="gallery2.jpg" alt="Gallery photo 2" onerror="drop(this)">
+        <img class="photo" src="gallery3.jpg" alt="Gallery photo 3" onerror="drop(this)">
+    </div></section></main>
+<script src="site.js"></script>
+</body>
+</html>

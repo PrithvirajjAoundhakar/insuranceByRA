@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Hanken+Grotesk:wght@300;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="short contact-hero">
+  <div class="contact-hero-copy">
+    <p class="kick">Say hello</p>
+    <h1>Let’s <em>talk.</em></h1>
+    <p>Send your details on WhatsApp, or call.</p>
+  </div>
+  <figure class="contact-hero-photo">
+    <img src="office-entrance.jpg" alt="Office entrance with the yellow United India Insurance sign" fetchpriority="high">
+    <figcaption>Our office entrance</figcaption>
+  </figure>
+</header>
+<main><section><form id="form">
+   <a 
+  href="https://api.whatsapp.com/send/?phone=%2B919739238799&text&type=phone_number&app_absent=0" 
+  target="_blank" 
+  rel="noopener noreferrer"
+>
+  <button type="button" class="btn">Send on WhatsApp</button>
+</a>
+    <a class="btn line" data-call href="https://api.whatsapp.com/send/?phone=%2B919739238799&text&type=phone_number&app_absent=0">Call me</a>
+    <p id="note" role="status"></p></form></section><section><h2>Your money goes to the <em>insurer.</em>
+    </h2><p>Protect your investment With Insurance Agent. To confirm your advisor, call the branch: <span data-d="branch">
+    </span>.</p></section><section id="office-location">
+  <p class="kick">Visit us</p>
+  <h2>Find our <em>office.</em></h2>
+  <p>Our office is here on Google Maps. Open the location to view the surroundings and plan your visit.</p>
+  <p style="margin-top:20px"><a class="btn" href="https://www.google.com/local/place/fid/0x3bc0f23d4c4c1279:0xe3b95552699208b/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3D61x2A9DiDBWA8rqHYTEJlA%26cb_client%3Dsearch.gws-prod.grass%26yaw%3D113.47438%26pitch%3D0%26thumbfov%3D100%26w%3D0%26h%3D0&amp;ik=CAISFjYxeDJBOURpREJXQThycUhZVEVKbEE%3D&amp;vp=DeLy4kI&amp;sa=X&amp;ved=2ahUKEwjfwsrxq_2YAxXtjeEIHSanCc4Qpx96BAgZEAQ" target="_blank" rel="noopener noreferrer">View office on Google Maps</a></p>
+  <div class="office-gallery">
+    <div class="office-gallery-copy">
+      <h3>Agent Office entrance</h3>
+      <p>Look for the yellow United India Insurance sign near the doorway when you visit.</p>
+    </div>
+    <figure class="office-main">
+      <a id="office-photo-link" href="office-entrance.jpg" target="_blank" rel="noopener">
+        <img id="office-photo" src="office-entrance.jpg" alt="Office entrance with yellow United India Insurance sign" loading="lazy">
+      </a>
+      <figcaption id="office-caption" aria-live="polite">Agent Office Entrance</figcaption>
+    </figure>
+    <div class="office-thumbs" aria-label="Office photo views">
+      <a href="office-entrance.jpg" data-caption="Office entrance" data-alt="Office entrance with yellow United India Insurance sign" aria-current="true"><img src="office-entrance.jpg" alt="Office entrance" loading="lazy"></a>
+      <a href="office-doorway.jpg" data-caption="Doorway view" data-alt="A closer view of the office doorway"><img src="office-doorway.jpg" alt="Doorway view" loading="lazy"></a>
+      <a href="office-sign.jpg" data-caption="Office sign" data-alt="Yellow United India Insurance office sign beside the doorway"><img src="office-sign.jpg" alt="Office sign" loading="lazy"></a>
+      <a href="office-hours-sign.jpg" data-caption="Office hours sign" data-alt="Close-up of the posted office hours sign"><img src="office-hours-sign.jpg" alt="Office hours sign" loading="lazy"></a>
+    </div>
+  </div></section></main>
+<script src="site.js"></script><script>
+(() => {
+  const photo = document.getElementById('office-photo');
+  const link = document.getElementById('office-photo-link');
+  const caption = document.getElementById('office-caption');
+  const views = document.querySelectorAll('.office-thumbs a');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  views.forEach(view => view.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (view.getAttribute('aria-current') === 'true') return;
+    photo.src = view.getAttribute('href');
+    photo.alt = view.dataset.alt;
+    link.href = view.getAttribute('href');
+    caption.textContent = view.dataset.caption;
+    views.forEach(item => item.removeAttribute('aria-current'));
+    view.setAttribute('aria-current', 'true');
+    if (!reducedMotion.matches && photo.animate) {
+      photo.animate([{opacity:0.35, transform:'scale(1.025)'},{opacity:1, transform:'scale(1)'}], {duration:450, easing:'ease-out'});
+    }
+  }));
+})();
+</script></body></html>
